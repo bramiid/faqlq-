@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>שאלוני איכות חיים - אלרגיה למזון FAQLQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary:#1a5f7a; --primary-light:#2d8fa8; --accent:#57c5b6; --accent2:#159895;
+    --bg:#f4f8f9; --white:#fff; --border:#d0e4ea; --text:#1c2d38; --text-muted:#5a7585;
+    --success:#27ae60; --danger:#e74c3c;
+    --shadow:0 4px 20px rgba(26,95,122,.10); --shadow-sm:0 2px 8px rgba(26,95,122,.08);
+    --radius:14px; --radius-sm:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;}
+
+  .site-header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 60%,var(--accent) 100%);color:white;padding:20px 32px 14px;box-shadow:0 4px 24px rgba(26,95,122,.25);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .site-header h1{font-size:1.5rem;font-weight:800;margin-bottom:2px;}
+  .site-header p{font-size:.86rem;opacity:.85;font-weight:300;}
+  .btn-test{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.65);color:white;padding:8px 18px;border-radius:var(--radius-sm);font-family:'Heebo',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .2s;}
+  .btn-test:hover{background:rgba(255,255,255,.30);}
+
+  .status-bar{padding:8px 32px;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px;}
+  .status-bar.checking{background:#e3f2fd;color:#1565c0;border-bottom:2px solid #90caf9;}
+  .status-bar.ok{background:#e8f8f1;color:#1e7e44;border-bottom:2px solid #a8e6c3;}
+  .status-bar.error{background:#fdf3f2;color:var(--danger);border-bottom:2px solid #f5c0bb;}
+
+  .tabs-nav{background:var(--white);display:flex;overflow-x:auto;border-bottom:2px solid var(--border);padding:0 24px;gap:3px;box-shadow:var(--shadow-sm);position:sticky;top:0;z-index:100;}
+  .tab-btn{padding:13px 16px;border:none;background:transparent;cursor:pointer;font-family:'Heebo',sans-serif;font-size:.85rem;font-weight:600;color:var(--text-muted);border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;margin-bottom:-2px;}
+  .tab-btn:hover{color:var(--primary);background:rgba(87,197,182,.07);border-radius:8px 8px 0 0;}
+  .tab-btn.active{color:var(--primary);border-bottom-color:var(--accent2);background:rgba(87,197,182,.1);border-radius:8px 8px 0 0;}
+
+  .tab-content{display:none;padding:24px;max-width:900px;margin:0 auto;}
+  .tab-content.active{display:block;animation:fadeIn .28s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1}}
+
+  .questionnaire-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+  .q-header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);color:white;padding:17px 24px;}
+  .q-header h2{font-size:1.13rem;font-weight:700;margin-bottom:2px;}
+  .q-header .subtitle{font-size:.85rem;opacity:.85;}
+  .q-body{padding:22px;}
+
+  .personal-info{background:linear-gradient(135deg,rgba(87,197,182,.08),rgba(26,95,122,.05));border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:15px 18px;margin-bottom:20px;}
+  .personal-info h3{font-size:.89rem;font-weight:700;color:var(--primary);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+  .personal-info h3::before{content:"👤";}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+  @media(max-width:600px){.info-grid{grid-template-columns:1fr;}}
+  .field-group label{display:block;font-size:.78rem;font-weight:600;color:var(--text-muted);margin-bottom:4px;}
+  .field-group input{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'Heebo',sans-serif;font-size:.91rem;color:var(--text);background:white;direction:rtl;transition:all .2s;outline:none;}
+  .field-group input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(87,197,182,.15);}
+
+  .instructions{background:#fffbf0;border:1.5px solid #f0d070;border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:18px;font-size:.85rem;line-height:1.7;color:#5a4800;}
+  .section-title{font-size:.94rem;font-weight:700;color:var(--primary);background:rgba(87,197,182,.1);border-right:4px solid var(--accent2);padding:8px 12px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:18px 0 12px;}
+  .scale-bar{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;margin-bottom:14px;font-size:.8rem;}
+  .scale-bar .scale-title{font-weight:700;color:var(--primary);margin-bottom:6px;}
+  .scale-labels{display:flex;justify-content:space-between;gap:2px;flex-wrap:wrap;}
+  .scale-labels span{text-align:center;flex:1;min-width:50px;color:var(--text-muted);font-size:.74rem;}
+  .scale-labels span strong{display:block;font-size:.94rem;color:var(--primary);}
+
+  .question-item{border:1.5px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;transition:all .2s;overflow:hidden;}
+  .question-item:hover{border-color:var(--accent);box-shadow:var(--shadow-sm);}
+  .question-item.answered{border-color:var(--accent2);background:rgba(87,197,182,.03);}
+  .question-top{display:flex;align-items:flex-start;gap:9px;padding:10px 12px 6px;}
+  .q-num{background:var(--primary);color:white;border-radius:50%;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:.77rem;font-weight:700;flex-shrink:0;}
+  .q-text{font-size:.90rem;line-height:1.6;color:var(--text);padding-top:2px;}
+
+  .rating-row{display:flex;gap:4px;padding:6px 12px 10px;justify-content:center;flex-wrap:wrap;}
+  .rating-option{display:flex;flex-direction:column;align-items:center;cursor:pointer;gap:2px;}
+  .rating-option input[type="radio"]{display:none;}
+  .rating-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;transition:all .18s;background:white;color:var(--text-muted);}
+  .rating-option input:checked+.rating-circle{background:var(--accent2);border-color:var(--accent2);color:white;transform:scale(1.13);box-shadow:0 3px 10px rgba(21,152,149,.35);}
+  .rating-option:hover .rating-circle{border-color:var(--accent);color:var(--primary);}
+  .rating-label{font-size:.64rem;color:var(--text-muted);text-align:center;max-width:48px;line-height:1.2;}
+
+  .mc-options{display:flex;flex-direction:column;gap:5px;padding:6px 12px 10px;}
+  .mc-option{display:flex;align-items:center;gap:8px;cursor:pointer;padding:7px 10px;border-radius:var(--radius-sm);border:1.5px solid var(--border);transition:all .18s;}
+  .mc-option:hover{border-color:var(--accent);background:rgba(87,197,182,.06);}
+  .mc-option input[type="radio"]{display:none;}
+  .mc-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+  .mc-option input:checked~.mc-check{background:var(--accent2);border-color:var(--accent2);}
+  .mc-option input:checked~.mc-check::after{content:"✓";color:white;font-size:11px;}
+  .mc-option input:checked~span{color:var(--primary);font-weight:600;}
+
+  .faim-block{background:linear-gradient(135deg,rgba(26,95,122,.06),rgba(87,197,182,.06));border:1.5px solid var(--accent);border-radius:var(--radius-sm);padding:13px 16px;margin:22px 0 14px;}
+  .faim-block h3{font-size:.93rem;font-weight:800;color:var(--primary);margin-bottom:5px;display:flex;align-items:center;gap:6px;}
+  .faim-block p{font-size:.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:3px;}
+
+  .submit-area{margin-top:22px;padding:16px 0 0;border-top:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .progress-info{font-size:.85rem;color:var(--text-muted);}
+  .progress-info strong{color:var(--primary);}
+  .btn-submit{padding:12px 30px;background:linear-gradient(135deg,var(--primary) 0%,var(--accent2) 100%);color:white;border:none;border-radius:var(--radius-sm);font-family:'Heebo',sans-serif;font-size:.94rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(21,152,149,.35);transition:all .2s;}
+  .btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(21,152,149,.45);}
+  .btn-submit:disabled{opacity:.6;cursor:wait;transform:none;}
+
+  .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;}
+  .modal-overlay.active{display:flex;}
+  .modal-box{background:white;border-radius:var(--radius);padding:30px;max-width:500px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:popIn .3s cubic-bezier(.34,1.56,.64,1);direction:rtl;text-align:center;}
+  @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+  .modal-icon{font-size:2.6rem;margin-bottom:12px;}
+  .modal-box h3{font-size:1.2rem;font-weight:800;color:var(--primary);margin-bottom:8px;}
+  .modal-results{background:var(--bg);border-radius:var(--radius-sm);padding:12px;text-align:right;margin:13px 0;font-size:.87rem;line-height:1.9;}
+  .modal-results strong{color:var(--primary);}
+  .sync-row{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.86rem;font-weight:700;padding:7px 16px;border-radius:20px;margin-bottom:14px;}
+  .sync-row.syncing{background:#e3f2fd;color:#1565c0;}
+  .sync-row.synced{background:#e8f8f1;color:#1e7e44;}
+  .sync-row.failed{background:#fdf3f2;color:var(--danger);}
+  .btn-close-modal{padding:10px 26px;background:var(--primary);color:white;border:none;border-radius:var(--radius-sm);font-family:'Heebo',sans-serif;font-size:.91rem;font-weight:700;cursor:pointer;}
+  .btn-close-modal:hover{background:var(--primary-light);}
+
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spinner{width:15px;height:15px;border:2.5px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div>
+    <h1>שאלוני איכות חיים – אלרגיה למזון</h1>
+    <p>FAQLQ — גרסה עברית | מחובר ל-Google Sheets</p>
+  </div>
+  <button class="btn-test" onclick="testConnection()">🔗 בדוק חיבור</button>
+</div>
+
+<div class="status-bar checking" id="status-bar">
+  <span class="spinner"></span> בודק חיבור ל-Google Sheets...
+</div>
+
+<nav class="tabs-nav">
+  <button class="tab-btn" id="tab-btn-af"  onclick="showTab('af',this)">מבוגרים (AF)</button>
+  <button class="tab-btn" id="tab-btn-cf"  onclick="showTab('cf',this)">ילדים 8–12 (CF)</button>
+  <button class="tab-btn" id="tab-btn-pf"  onclick="showTab('pf',this)">הורים 0–12 (PF)</button>
+  <button class="tab-btn" id="tab-btn-pft" onclick="showTab('pft',this)">הורים 13–17 (PFT)</button>
+  <button class="tab-btn" id="tab-btn-tf"  onclick="showTab('tf',this)">בני נוער 13–17 (TF)</button>
+</nav>
+
+<!-- AF -->
+<div id="tab-af" class="tab-content">
+<div class="questionnaire-card">
+  <div class="q-header"><h2>שאלון איכות חיים – אלרגיה למזון</h2><div class="subtitle">שאלון למבוגרים (FAQLQ-AF)</div></div>
+  <div class="q-body">
+    <div class="personal-info"><h3>פרטים אישיים</h3>
+      <div class="info-grid">
+        <div class="field-group"><label>שם פרטי</label><input type="text" id="af-fname" placeholder="הכנס שם פרטי"></div>
+        <div class="field-group"><label>שם משפחה</label><input type="text" id="af-lname" placeholder="הכנס שם משפחה"></div>
+        <div class="field-group"><label>תאריך לידה</label><input type="date" id="af-dob"></div>
+      </div>
+    </div>
+    <div class="instructions"><strong>הוראות:</strong> השאלות הבאות נוגעות להשפעה של האלרגיה למזון על איכות חייך. ענה על כל שאלה מ-0 (כלל לא) עד 6 (מאוד). כל המידע יישאר חסוי. מנוסח בלשון זכר אך מיועד לשני המינים.</div>
+    <div class="scale-bar"><div class="scale-title">סולם (0–6):</div><div class="scale-labels"><span><strong>0</strong>כלל לא</span><span><strong>1</strong></span><span><strong>2</strong>מעט</span><span><strong>3</strong></span><span><strong>4</strong>בינוני</span><span><strong>5</strong></span><span><strong>6</strong>מאוד</span></div></div>
+    <div class="section-title">עקב האלרגיה למזון, עד כמה אתה מוטרד מכך שאתה...</div><div id="af-q-main"></div>
+    <div class="section-title">עקב האלרגיה למזון, עד כמה זה מטריד...</div><div id="af-q-s2"></div>
+    <div class="section-title">עקב האלרגיה למזון, עד כמה אתה מודאג מ...</div><div id="af-q-s3"></div>
+    <div class="section-title">עקב האלרגיה למזון, עד כמה אתה חרד מפני...</div><div id="af-q-s4"></div>
+    <div class="section-title">ענה על השאלות הבאות:</div><div id="af-q-s5"></div>
+    <div class="faim-block"><h3>🔍 FAIM — הערכת סיכון</h3><p><strong>1=לעולם לא (0%) ... 7=בוודאות (100%)</strong></p></div>
+    <div class="scale-bar"><div class="scale-title">סולם FAIM (1–7):</div><div class="scale-labels"><span><strong>1</strong>לעולם לא</span><span><strong>2</strong>קטן מאד</span><span><strong>3</strong>קטן</span><span><strong>4</strong>סביר</span><span><strong>5</strong>גדול</span><span><strong>6</strong>גדול מאד</span><span><strong>7</strong>בוודאות</span></div></div>
+    <div class="section-title">מה הסיכוי שאתה...</div><div id="af-q-faim"></div>
+    <div class="section-title">שאלת סיכום:</div><div id="af-q-final"></div>
+    <div class="submit-area"><div class="progress-info" id="af-progress">מענה על <strong>0</strong> שאלות</div><button class="btn-submit" id="af-submit" onclick="submitForm('af')">שלח שאלון ✓</button></div>
+  </div>
+</div></div>
+
+<!-- CF -->
+<div id="tab-cf" class="tab-content">
+<div class="questionnaire-card">
+  <div class="q-header"><h2>שאלון איכות חיים – אלרגיה למזון</h2><div class="subtitle">שאלון לילדים 8–12 (FAQLQ-CF)</div></div>
+  <div class="q-body">
+    <div class="personal-info"><h3>פרטים אישיים</h3>
+      <div class="info-grid">
+        <div class="field-group"><label>שם פרטי</label><input type="text" id="cf-fname" placeholder="הכנס שם פרטי"></div>
+        <div class="field-group"><label>שם משפחה</label><input type="text" id="cf-lname" placeholder="הכנס שם משפחה"></div>
+        <div class="field-group"><label>תאריך לידה</label><input type="date" id="cf-dob"></div>
+      </div>
+    </div>
+    <div class="instructions"><strong>הוראות:</strong> השאלות הבאות נוגעות להשפעה של האלרגיה למזון על איכות חייך. חשוב שתמלא את השאלון לבד. בחר מספר מ-0 עד 4.</div>
+    <div class="scale-bar"><div class="scale-title">סולם (0–4):</div><div class="scale-labels"><span><strong>0</strong>😊 לא מוטרד</span><span><strong>1</strong>🙂 מעט</span><span><strong>2</strong>😐 קצת</span><span><strong>3</strong>😕 הרבה</span><span><strong>4</strong>😢 מאוד מאוד</span></div></div>
+    <div class="section-title">בשל היותך אלרגי למזון, עד כמה אתה מוטרד מהעובדה שאתה...</div><div id="cf-q-s1"></div>
+    <div class="section-title">בשל היותך אלרגי למזון, עד כמה אתה מוטרד מכך ש...</div><div id="cf-q-s2"></div>
+    <div class="section-title">בשל היותך אלרגי למזון, עד כמה אתה מפחד מ...</div><div id="cf-q-s3"></div>
+    <div class="section-title">ענה על השאלות הבאות:</div><div id="cf-q-s4"></div>
+    <div class="faim-block"><h3>🔍 FAIM — הערכת סיכון</h3><p><strong>1=לעולם לא (0%) ... 7=בוודאות (100%)</strong></p></div>
+    <div class="scale-bar"><div class="scale-title">סולם FAIM (1–7):</div><div class="scale-labels"><span><strong>1</strong>לעולם לא</span><span><strong>2</strong>קטן מאד</span><span><strong>3</strong>קטן</span><span><strong>4</strong>סביר</span><span><strong>5</strong>גדול</span><span><strong>6</strong>גדול מאד</span><span><strong>7</strong>בוודאות</span></div></div>
+    <div class="section-title">מה לדעתך הסיכוי ש...</div><div id="cf-q-faim"></div>
+    <div class="section-title">שאלת סיכום:</div><div id="cf-q-final"></div>
+    <div class="submit-area"><div class="progress-info" id="cf-progress">מענה על <strong>0</strong> שאלות</div><button class="btn-submit" id="cf-submit" onclick="submitForm('cf')">שלח שאלון ✓</button></div>
+  </div>
+</div></div>
+
+<!-- PF -->
+<div id="tab-pf" class="tab-content">
+<div class="questionnaire-card">
+  <div class="q-header"><h2>שאלון איכות חיים – אלרגיה למזון</h2><div class="subtitle">שאלון הורים לילדים 0–12 (FAQLQ-PF)</div></div>
+  <div class="q-body">
+    <div class="personal-info"><h3>פרטים אישיים (ההורה הממלא)</h3>
+      <div class="info-grid">
+        <div class="field-group"><label>שם פרטי ההורה</label><input type="text" id="pf-fname" placeholder="שם פרטי"></div>
+        <div class="field-group"><label>שם משפחה</label><input type="text" id="pf-lname" placeholder="שם משפחה"></div>
+        <div class="field-group"><label>תאריך לידת הילד</label><input type="date" id="pf-dob"></div>
+      </div>
+    </div>
+    <div class="instructions"><strong>הוראות:</strong> התרחישים הבאים תוארו על ידי הורים כמשפיעים על איכות חייהם של הילדים שלהם בשל האלרגיה למזון. עליך לדרג מ-0 עד 6.</div>
+    <div class="scale-bar"><div class="scale-title">סולם (0–6):</div><div class="scale-labels"><span><strong>0</strong>כלל לא</span><span><strong>1</strong></span><span><strong>2</strong>מעט</span><span><strong>3</strong></span><span><strong>4</strong>בינוני</span><span><strong>5</strong></span><span><strong>6</strong>מאוד</span></div></div>
+    <div class="section-title">חלק א׳ — עקב האלרגיה למזון, ילדי חש...</div><div id="pf-q-s1"></div>
+    <div class="section-title">עקב האלרגיה למזון, ילדי הושפע בצורה שלילית בשל...</div><div id="pf-q-s2"></div>
+    <div class="section-title">חלק ב׳ — עקב האלרגיה למזון, ילדי...</div><div id="pf-q-s3"></div>
+    <div class="section-title">חלק ג׳ — עקב האלרגיה למזון, ילדי חש...</div><div id="pf-q-s4"></div>
+    <div class="faim-block"><h3>🔍 FAIM — חלק ד׳</h3><p><strong>1=מאד לא סביר ... 7=סביר ביותר</strong></p></div>
+    <div class="scale-bar"><div class="scale-title">סולם FAIM (1–7):</div><div class="scale-labels"><span><strong>1</strong>מאד לא סביר</span><span><strong>2</strong>לא סביר</span><span><strong>3</strong>די לא סביר</span><span><strong>4</strong>סביר</span><span><strong>5</strong>די סביר</span><span><strong>6</strong>מאד סביר</span><span><strong>7</strong>סביר ביותר</span></div></div>
+    <div class="section-title">מה הסיכוי לדעתך שילדך...</div><div id="pf-q-faimp"></div>
+    <div class="section-title">מה הסיכוי לדעת ילדך שהוא...</div><div id="pf-q-faimc"></div>
+    <div class="submit-area"><div class="progress-info" id="pf-progress">מענה על <strong>0</strong> שאלות</div><button class="btn-submit" id="pf-submit" onclick="submitForm('pf')">שלח שאלון ✓</button></div>
+  </div>
+</div></div>
+
+<!-- PFT -->
+<div id="tab-pft" class="tab-content">
+<div class="questionnaire-card">
+  <div class="q-header"><h2>שאלון איכות חיים – אלרגיה למזון</h2><div class="subtitle">שאלון הורים לבני נוער 13–17 (FAQLQ-PFT)</div></div>
+  <div class="q-body">
+    <div class="personal-info"><h3>פרטים אישיים (ההורה הממלא)</h3>
+      <div class="info-grid">
+        <div class="field-group"><label>שם פרטי ההורה</label><input type="text" id="pft-fname" placeholder="שם פרטי"></div>
+        <div class="field-group"><label>שם משפחה</label><input type="text" id="pft-lname" placeholder="שם משפחה"></div>
+        <div class="field-group"><label>תאריך לידת המתבגר</label><input type="date" id="pft-dob"></div>
+      </div>
+    </div>
+    <div class="instructions"><strong>הוראות:</strong> התרחישים הבאים תוארו על ידי הורים כמשפיעים על איכות חייהם של המתבגרים שלהם בשל האלרגיה למזון. אנא ציין את ההשפעה, בסולם 0 עד 6.</div>
+    <div class="scale-bar"><div class="scale-title">סולם (0–6):</div><div class="scale-labels"><span><strong>0</strong>כלל לא</span><span><strong>1</strong></span><span><strong>2</strong>מעט</span><span><strong>3</strong></span><span><strong>4</strong>בינוני</span><span><strong>5</strong></span><span><strong>6</strong>מאוד</span></div></div>
+    <div class="section-title">שאלות על המתבגר:</div><div id="pft-q-main"></div>
+    <div class="faim-block"><h3>🔍 FAIM — הערכת סיכון</h3><p><strong>1=לא סביר ביותר ... 7=סביר ביותר</strong></p></div>
+    <div class="scale-bar"><div class="scale-title">סולם FAIM (1–7):</div><div class="scale-labels"><span><strong>1</strong>לא סביר ביותר</span><span><strong>2</strong>מאד לא סביר</span><span><strong>3</strong>לא סביר</span><span><strong>4</strong>סביר</span><span><strong>5</strong>די סביר</span><span><strong>6</strong>סביר מאד</span><span><strong>7</strong>סביר ביותר</span></div></div>
+    <div class="section-title">מה הסיכוי לדעתך שהמתבגר...</div><div id="pft-q-faim"></div>
+    <div class="submit-area"><div class="progress-info" id="pft-progress">מענה על <strong>0</strong> שאלות</div><button class="btn-submit" id="pft-submit" onclick="submitForm('pft')">שלח שאלון ✓</button></div>
+  </div>
+</div></div>
+
+<!-- TF -->
+<div id="tab-tf" class="tab-content">
+<div class="questionnaire-card">
+  <div class="q-header"><h2>שאלון איכות חיים – אלרגיה למזון</h2><div class="subtitle">שאלון בני נוער 13–17 (FAQLQ-TF)</div></div>
+  <div class="q-body">
+    <div class="personal-info"><h3>פרטים אישיים</h3>
+      <div class="info-grid">
+        <div class="field-group"><label>שם פרטי</label><input type="text" id="tf-fname" placeholder="הכנס שם פרטי"></div>
+        <div class="field-group"><label>שם משפחה</label><input type="text" id="tf-lname" placeholder="הכנס שם משפחה"></div>
+        <div class="field-group"><label>תאריך לידה</label><input type="date" id="tf-dob"></div>
+      </div>
+    </div>
+    <div class="instructions"><strong>הוראות:</strong> השאלות הבאות נוגעות להשפעה של האלרגיה למזון על איכות חייך. ענה (0–6). מנוסח בלשון זכר אך מתייחס לגברים ונשים כאחד.</div>
+    <div class="scale-bar"><div class="scale-title">סולם (0–6):</div><div class="scale-labels"><span><strong>0</strong>כלל לא</span><span><strong>1</strong></span><span><strong>2</strong>מעט</span><span><strong>3</strong></span><span><strong>4</strong>בינוני</span><span><strong>5</strong></span><span><strong>6</strong>מאוד</span></div></div>
+    <div class="section-title">עקב האלרגיה למזון, עד כמה אתה מוטרד מכך שאתה...</div><div id="tf-q-s1"></div>
+    <div class="section-title">עקב האלרגיה למזון, עד כמה מטרידה העובדה ש...</div><div id="tf-q-s2"></div>
+    <div class="section-title">עקב האלרגיה למזון, עד כמה אתה מפחד...</div><div id="tf-q-s3"></div>
+    <div class="section-title">ענה על השאלות הבאות:</div><div id="tf-q-s4"></div>
+    <div class="faim-block"><h3>🔍 FAIM — הערכת סיכון</h3><p><strong>1=לעולם לא (0%) ... 7=בוודאות (100%)</strong></p></div>
+    <div class="scale-bar"><div class="scale-title">סולם FAIM (1–7):</div><div class="scale-labels"><span><strong>1</strong>לעולם לא</span><span><strong>2</strong>קטן מאד</span><span><strong>3</strong>קטן</span><span><strong>4</strong>סביר</span><span><strong>5</strong>גדול</span><span><strong>6</strong>גדול מאד</span><span><strong>7</strong>בוודאות</span></div></div>
+    <div class="section-title">כמה לדעתך גדול הסיכוי שאתה...</div><div id="tf-q-faim"></div>
+    <div class="section-title">שאלת סיכום:</div><div id="tf-q-final"></div>
+    <div class="submit-area"><div class="progress-info" id="tf-progress">מענה על <strong>0</strong> שאלות</div><button class="btn-submit" id="tf-submit" onclick="submitForm('tf')">שלח שאלון ✓</button></div>
+  </div>
+</div></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="result-modal">
+  <div class="modal-box">
+    <div class="modal-icon">📋</div>
+    <h3>שליחת שאלון</h3>
+    <div class="sync-row syncing" id="modal-sync"><span class="spinner"></span> שולח ל-Google Sheets...</div>
+    <div class="modal-results" id="modal-content"></div>
+    <button class="btn-close-modal" onclick="closeModal()">סגור</button>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyxrhmwWBWnZ-FschgL7F2uWDnN9YOeFETcSQKIBc_ZneL6IMe5YMDsWDhmMApHCIPYnQ/exec';
+
+const Q={
+  af_main:["תמיד חייב להיות ערני לגבי מה שאתה אוכל?","יכול לאכול פחות מוצרים?","מוגבל במוצרי המזון אותם אתה יכול לרכוש?","חייב לקרוא תוויות מזון?","מרגיש פחות שליטה על מה שאתה אוכל כאשר אוכל מחוץ לבית?","חייב לסרב לדברים רבים בפעילויות חברתיות?","גורם לתסכול בקרב אנשים המנסים להתאים עצמם לאלרגיה למזון?","פחות ספונטני בהיענות להזמנה לארוחה?","יכול לטעום פחות מאכלים כשאוכל מחוץ לבית?","יכול לאכול פחות מחוץ לבית?","חייב לבדוק באופן אישי אם אתה יכול לאכול מוצר כלשהו כאשר אוכל מחוץ לבית?","מהסס באכילת מוצר כאשר יש לך ספקות לגביו?"],
+  af_s2:["שמרכיבי מוצר מזון מסוים משתנים?","שתוויות מזון אינן מלאות?","שהכיתוב על תוויות מזון הינו קטן מדי?","שמצוין בתווית \"עלול להכיל שאריות של...\"?","שמרכיבי המזון שונים עבור מוצר מסוים במדינות שונות?","שאנשים ממעיטים בערכו של הקושי שהאלרגיה למזון מסב לך?","שלא ברור לאילו מרכיבי מזון אתה אלרגי?","שאתה צריך להסביר לסובבים אותך כי יש לך אלרגיה למזון?","את המארח שלך שאתה עלול לפתח תגובה אלרגית בעת האירוח?"],
+  af_s3:["בריאותך?","כך שחומרת התגובה האלרגית תלך ותחמיר?"],
+  af_s4:["תגובה אלרגית?","אכילה בטעות של מזון אליו אתה אלרגי?","תגובה אלרגית בזמן אכילה במסעדה, על אף שהצהרת על האלרגיה למזון?"],
+  af_s5:["עד כמה אתה חש כי אתה מהווה מטרד בשל האלרגיה למזון כאשר אתה אוכל במסעדה?","עד כמה תגובה אלרגית מרפה את ידיך?","עד כמה אתה חושש מלטעום מאכל שאינו מוכר?"],
+  af_faim:["תאכל בטעות מאכל אליו אתה אלרגי?","תפתח תגובה אלרגית קשה במידה ותאכל בטעות מאכל אליו אתה אלרגי?","תמות אם תאכל בטעות מאכל אליו אתה אלרגי?","לא תוכל להתמודד ביעילות במידה ותאכל מאכל אליו אתה אלרגי?"],
+  af_mc:"מכמה מוצרים עליך להימנע בשל האלרגיה למזון?",
+  cf_s1:["צריך תמיד להיות זהיר לגבי מה שאתה אוכל?","יכול לאכול פחות מוצרי מזון מאחרים?","מוגבל בקניית מוצרים שאתה אוהב?","חייב לקרוא תוויות מזון?","חייב לסרב לאוכל בפעילויות חברתיות?","אינך יכול להישאר לאכול עם חבר בקלות?","מוגבל בטעימת מאכלים שונים כשאתה אוכל מחוץ לבית?","חייב לספר מראש מה אינך יכול לאכול כאשר אתה אוכל מחוץ לבית?","חייב לבדוק בעצמך האם אתה יכול לאכול משהו כשאוכלים בחוץ?","מהסס לאכול מוצר שיש לך ספק לגביו?","חייב להיזהר במגע עם מאכלים מסוימים?","לא מקבל דבר כאשר מחלקים ממתקים/חטיפים בבית ספר?"],
+  cf_s2:["המרכיבים של מוצר מזון מסוים משתנים?","התווית מציינת \"עלול להכיל...\"?","אתה חייב להסביר לאנשים סביבך שיש לך אלרגיה למזון?","אנשים בסביבתך שוכחים שיש לך אלרגיה למזון?","בזמן פעילויות חברתיות אחרים יכולים לאכול את האוכל אליו אתה אלרגי?","אינך מכיר את טעמם של מזונות אותם אינך יכול לאכול?"],
+  cf_s3:["תגובה אלרגית?","אכילה בטעות של משהו אסור?","אכילת מאכל שמעולם לא אכלת בעבר?"],
+  cf_s4:["עד כמה אתה מודאג מכך שתהיה אלרגי למזון כל חייך?","עד כמה אתה מאוכזב מכך שאנשים אינם מתחשבים באלרגיה למזון?","עד כמה אתה מאוכזב מכך שיש לך אלרגיה למזון?"],
+  cf_faim:["תאכל בטעות מאכל אליו אתה אלרגי?","תפתח תגובה אלרגית קשה אם תאכל מאכל אליו אתה אלרגי?","תמות כתוצאה מאכילת מאכל אליו אתה אלרגי?","לא תוכל להתמודד באופן יעיל עם התגובה האלרגית אשר תפתח במידה ותאכל בטעות משהו אליו אתה אלרגי?"],
+  cf_mc:"כמה סוגי מזונות אינך מסוגל לאכול בשל אלרגיה למזון?",
+  pf_s1:["חרדה בנוגע לאוכל","שונה מילדים אחרים","מתוסכל מהגבלות בתזונה","חשש מטעימה של מאכלים לא מוכרים","מודאג מכך שאני חושש מתגובה אלרגית שלו","חווה סטרס פיזי","חווה סטרס נפשי","יש לו דיאטה לא מגוונת"],
+  pf_s2:["קבלת יותר תשומת לב מילדים אחרים בגילו","צורך להפגין בגרות מעבר למצופה מילד בגילו","סביבה מגבילה יותר באופן יחסי לבני גילו","מסעדות בהן ניתן לסעוד בבטחה כמשפחה","מקומות בהן ניתן לנפוש בבטחה במסגרת חופשה משפחתית","ארועים חברתיים בבתים של אחרים (לינה אצל חבר, מסיבות, משחקים)","ארועים חברתיים בבית הספר או הגן המערבים אוכל"],
+  pf_s3:["חרד מפני הליכה למקומות חדשים","מודאג מכך שתמיד חייב להיות זהיר לגבי אוכל","מרגיש מבודד חברתית בפעילויות הקשורות באוכל","מוטרד מכך שבילויים משפחתיים מוגבלים בשל האלרגיה למזון","חרד לגבי אכילה בטעות של מרכיב אליו אלרגי","חושש בעת שאוכל בחברת מבוגרים או ילדים אותם אינו מכיר","מתוסכל ממגבלות חברתיות","יותר חרדתי מילדים אחרים בני גילו","יותר זהיר מילדים אחרים בני גילו","חסר ביטחון ביחס לילדים אחרים בני גילו במצבים חברתיים","מקווה שהאלרגיה למזון תחלוף"],
+  pf_s4:["מוטרד לגבי עתידו (מערכות יחסים, הזדמנויות)","שאנשים רבים אינם מבינים את החומרה שבאלרגיה למזון","מוטרד מחוסר הבהירות של תוויות המזון","מוגבל בחייו בשל האלרגיה למזון"],
+  pf_faimp:["יאכל בטעות מזון אליו הוא אלרגי?","יפתח תגובה אלרגית אם יאכל בטעות מאכל מסוים?","ימות מתגובה אלרגית למזון בעתיד?","יטפל בעצמו בצורה נכונה או יקבל טיפול מהסביבה?"],
+  pf_faimc:["יאכל בטעות מזון אליו הוא אלרגי?","יפתח תגובה אלרגית אם יאכל בטעות מאכל מסוים?","ימות מתגובה אלרגית למזון בעתיד?","יטפל בעצמו בצורה נכונה או יקבל טיפול נכון מהסביבה?"],
+  pft_main:["המתבגר תמיד אוכל את אותם המאכלים בשל האלרגיה למזון","למתבגר דיאטה מוגבלת בשל האלרגיה למזון","המתבגר אינו יכול להתנסות עם מאכלים חדשים בחופשה בשל האלרגיה למזון","המתבגר מפספס בשל האלרגיה למזון","המתבגר יותר זהיר באופן כללי בשל האלרגיה למזון","המתבגר נצמד למאכלים אותם הוא מכיר","המתבגר צריך להיות יותר מחושב בשל האלרגיה למזון","המתבגר מגלה יותר עניין באוכל בשל האלרגיה למזון","המתבגר קורא את תוויות המזון על כל מאכל אותו אוכל","המתבגר מתוסכל מתוויות המזון","המתבגר יותר חושש ממצבים שונים בשל האלרגיה למזון","המתבגר חש שונה מאחר ואינו יכול לאכול את אותם מאכלים שחבריו יכולים לאכול","המתבגר חש חרדה במסעדות","המתבגר מתקשה לשאול על רכיבי המזון במסעדה","המתבגר נמנע מלספר לאנשים על האלרגיה למזון עד שהוא מכיר אותם היטב","המתבגר מתעצבן מהעובדה כי הינו אלרגי למזון","המתבגר מודאג כי הוא חייב תמיד לשאת עימו תיק בשל התרופות","טיולי בית הספר אינם קלים למתבגר","המתבגר מודאג כי הוא יכול לאכול בקשת מוגבלת של מסעדות","המתבגר היה בחרדה משמעותית בשל תגובה אלרגית","המתבגר חש עצבנות בקרבת מזון אליו אלרגי","המתבגר חש פחד ביחס לאלרגיה למזון","אני חש כי המתבגר נאלץ להתבגר מהר יותר בשל היותו אלרגי למזון","המתבגר צריך להיות אחראי יותר ממתבגרים אחרים","המתבגר סובל מהקנטות בשל האלרגיה למזון","המתבגר מתוסכל בשל היותו אלרגי למזון","המתבגר חש שונה מבני נוער אחרים בשל האלרגיה למזון"],
+  pft_faim:["יאכל מאכל אליו הוא אלרגי?","יפתח תגובה אלרגית קשה אם יאכל בטעות מאכל אליו אלרגי?","ימות מהאלרגיה למזון בעקבות אכילה של מזון אליו הוא אלרגי?","יטפל בעצמו או שאחרים יטפלו בו באופן יעיל במידה ויאכל מאכל אליו הוא אלרגי?"],
+  tf_s1:["תמיד חייב להיות מודע למה שאתה אוכל?","יכול לאכול פחות מוצרים?","מוגבל בקניית מוצרי מזון?","חייב לקרוא תוויות מזון?","מרגיש פחות שליטה על מה שאתה אוכל כאשר אוכל מחוץ לבית?","פחות ספונטני בהיענות להזמנה לארוחה?","יכול לאכול פחות ביחס לאחרים מחוץ לבית?","חייב לוודא מול עצמך האם אתה יכול לאכול מאכל מסוים כאשר אתה אוכל במסעדה?","מהסס לאכול מוצר אשר אינך בטוח לגביו?","חייב לסרב לממתקים בבית ספר או בעבודה?","חייב להיזהר לפני שנוגע במאכלים מסוימים?","חייב לשאת אפיפן? (במידה ואין ברשותך אפיפן — דלג על שאלה זו)"],
+  tf_s2:["מרכיבי מוצר מזון מסוים משתנים?","מצוין בתווית \"עלול להכיל שאריות של...\"?","הכיתוב על תוויות מזון של אריזות גדולות הינו שונה מהכיתוב על אריזות בודדות?","אתה צריך להסביר לסובבים אותך כי יש לך אלרגיה למזון?","אינך יכול לאכול את אותם מאכלים שאחרים אוכלים בפעילויות חברתיות?","אין מספיק התחשבות באלרגיה למזון בפעילויות חברתיות?"],
+  tf_s3:["מתגובה אלרגית?","מאכילה בטעות של מאכל אליו אתה אלרגי?","מאכילה של מאכל שלא אכלת מעולם?"],
+  tf_s4:["עד כמה תגובה אלרגית מרפה את ידיך?","עד כמה אתה מאוכזב מחוסר התחשבות של אחרים באלרגיה למזון?"],
+  tf_faim:["תאכל בטעות מאכל אליו אתה אלרגי?","תפתח תגובה אלרגית קשה במידה ותאכל בטעות מאכל אליו אתה אלרגי?","תמות אם תאכל בטעות מאכל אליו אתה אלרגי?","לא תוכל להתמודד ביעילות עם תגובה אלרגית במקרה שתאכל בטעות מזון אליו אתה אלרגי?"],
+  tf_mc:"מכמה מוצרים עליך להימנע בשל האלרגיה למזון?"
+};
+const MC=["כמעט ואין","מעטים מאד","מעטים","מספר מוצרים","רבים","רבים מאד","כמעט מכולם"];
+
+function mkR(name,max,start,lbls){let h='<div class="rating-row">';for(let i=start;i<=max;i++){const l=lbls&&lbls[i-start]?`<div class="rating-label">${lbls[i-start]}</div>`:'';h+=`<label class="rating-option"><input type="radio" name="${name}" value="${i}" onchange="onAns('${name}')"><div class="rating-circle">${i}</div>${l}</label>`;}return h+'</div>';}
+function rQ(id,qs,pfx,max,start,lbls){const el=document.getElementById(id);if(!el)return;el.innerHTML=qs.map((q,i)=>`<div class="question-item"><div class="question-top"><div class="q-num">${i+1}</div><div class="q-text">${q}</div></div>${mkR(pfx+'_q'+(i+1),max,start,lbls)}</div>`).join('');}
+function rMC(id,q,name){const el=document.getElementById(id);if(!el)return;el.innerHTML=`<div class="question-item"><div class="question-top"><div class="q-num">★</div><div class="q-text">${q}</div></div><div class="mc-options">${MC.map(o=>`<label class="mc-option"><input type="radio" name="${name}" value="${o}" onchange="onAns('${name}')"><div class="mc-check"></div><span>${o}</span></label>`).join('')}</div></div>`;}
+
+rQ('af-q-main',Q.af_main,'af_m',6,0);rQ('af-q-s2',Q.af_s2,'af_s2',6,0);rQ('af-q-s3',Q.af_s3,'af_s3',6,0);rQ('af-q-s4',Q.af_s4,'af_s4',6,0);rQ('af-q-s5',Q.af_s5,'af_s5',6,0);
+rQ('af-q-faim',Q.af_faim,'af_faim',7,1,['לעולם לא','','','','','','בוודאות']);rMC('af-q-final',Q.af_mc,'af_mc');
+rQ('cf-q-s1',Q.cf_s1,'cf_s1',4,0,['😊','🙂','😐','😕','😢']);rQ('cf-q-s2',Q.cf_s2,'cf_s2',4,0,['😊','🙂','😐','😕','😢']);
+rQ('cf-q-s3',Q.cf_s3,'cf_s3',4,0,['😊','🙂','😐','😕','😢']);rQ('cf-q-s4',Q.cf_s4,'cf_s4',4,0,['😊','🙂','😐','😕','😢']);
+rQ('cf-q-faim',Q.cf_faim,'cf_faim',7,1,['לעולם לא','','','','','','בוודאות']);rMC('cf-q-final',Q.cf_mc,'cf_mc');
+rQ('pf-q-s1',Q.pf_s1,'pf_s1',6,0);rQ('pf-q-s2',Q.pf_s2,'pf_s2',6,0);rQ('pf-q-s3',Q.pf_s3,'pf_s3',6,0);rQ('pf-q-s4',Q.pf_s4,'pf_s4',6,0);
+rQ('pf-q-faimp',Q.pf_faimp,'pf_faimp',7,1,['מאד לא סביר','','','סביר','','','סביר ביותר']);rQ('pf-q-faimc',Q.pf_faimc,'pf_faimc',7,1,['מאד לא סביר','','','סביר','','','סביר ביותר']);
+rQ('pft-q-main',Q.pft_main,'pft_m',6,0);rQ('pft-q-faim',Q.pft_faim,'pft_faim',7,1,['לא סביר ביותר','','','סביר','','','סביר ביותר']);
+rQ('tf-q-s1',Q.tf_s1,'tf_s1',6,0);rQ('tf-q-s2',Q.tf_s2,'tf_s2',6,0);rQ('tf-q-s3',Q.tf_s3,'tf_s3',6,0);rQ('tf-q-s4',Q.tf_s4,'tf_s4',6,0);
+rQ('tf-q-faim',Q.tf_faim,'tf_faim',7,1,['לעולם לא','','','','','','בוודאות']);rMC('tf-q-final',Q.tf_mc,'tf_mc');
+
+const totals={af:Q.af_main.length+Q.af_s2.length+Q.af_s3.length+Q.af_s4.length+Q.af_s5.length+Q.af_faim.length+1,cf:Q.cf_s1.length+Q.cf_s2.length+Q.cf_s3.length+Q.cf_s4.length+Q.cf_faim.length+1,pf:Q.pf_s1.length+Q.pf_s2.length+Q.pf_s3.length+Q.pf_s4.length+Q.pf_faimp.length+Q.pf_faimc.length,pft:Q.pft_main.length+Q.pft_faim.length,tf:Q.tf_s1.length+Q.tf_s2.length+Q.tf_s3.length+Q.tf_s4.length+Q.tf_faim.length+1};
+const answered={};
+function onAns(n){answered[n]=true;const inp=document.querySelector(`input[name="${n}"]`);if(inp){const qi=inp.closest('.question-item');if(qi)qi.classList.add('answered');}updateProgress(n.split('_')[0]);}
+function updateProgress(f){const cnt=Object.keys(answered).filter(k=>k.startsWith(f+'_')).length;const el=document.getElementById(f+'-progress');if(el)el.innerHTML=`מענה על <strong>${cnt}</strong> מתוך ${totals[f]} שאלות (${Math.round(cnt/totals[f]*100)}%)`;}
+function getVal(n){const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:'';}
+
+function buildRecord(f){
+  const r={};const add=(pfx,qs,lbl)=>qs.forEach((q,i)=>{r[`${lbl} ${i+1}. ${q}`]=getVal(`${pfx}_q${i+1}`);});
+  if(f==='af'){add('af_m',Q.af_main,'מוטרד');add('af_s2',Q.af_s2,'מטריד');add('af_s3',Q.af_s3,'מודאג');add('af_s4',Q.af_s4,'חרד');add('af_s5',Q.af_s5,'כללי');add('af_faim',Q.af_faim,'FAIM');r['מוצרים להימנע']=getVal('af_mc');}
+  if(f==='cf'){add('cf_s1',Q.cf_s1,'מוטרד-א');add('cf_s2',Q.cf_s2,'מוטרד-ב');add('cf_s3',Q.cf_s3,'מפחד');add('cf_s4',Q.cf_s4,'כללי');add('cf_faim',Q.cf_faim,'FAIM');r['מוצרים להימנע']=getVal('cf_mc');}
+  if(f==='pf'){add('pf_s1',Q.pf_s1,"חלק א'");add('pf_s2',Q.pf_s2,"חלק ב'");add('pf_s3',Q.pf_s3,"חלק ג'");add('pf_s4',Q.pf_s4,"חלק ד'");add('pf_faimp',Q.pf_faimp,'FAIM-הורה');add('pf_faimc',Q.pf_faimc,'FAIM-ילד');}
+  if(f==='pft'){add('pft_m',Q.pft_main,'שאלה');add('pft_faim',Q.pft_faim,'FAIM');}
+  if(f==='tf'){add('tf_s1',Q.tf_s1,'מוטרד');add('tf_s2',Q.tf_s2,'מטריד');add('tf_s3',Q.tf_s3,'מפחד');add('tf_s4',Q.tf_s4,'כללי');add('tf_faim',Q.tf_faim,'FAIM');r['מוצרים להימנע']=getVal('tf_mc');}
+  return r;
+}
+
+async function submitForm(f){
+  const fname=document.getElementById(f+'-fname').value.trim();
+  const lname=document.getElementById(f+'-lname').value.trim();
+  const dob=document.getElementById(f+'-dob').value;
+  if(!fname||!lname||!dob){alert('אנא מלא שם פרטי, שם משפחה ותאריך לידה.');return;}
+  const btn=document.getElementById(f+'-submit');btn.disabled=true;btn.textContent='שולח...';
+  const dateStr=new Date().toLocaleDateString('he-IL');
+  const dobStr=new Date(dob).toLocaleDateString('he-IL');
+  const cnt=Object.keys(answered).filter(k=>k.startsWith(f+'_')).length;
+  const record={'תאריך מילוי':dateStr,'שם פרטי':fname,'שם משפחה':lname,'תאריך לידה':dobStr,'שאלות שנענו':`${cnt}/${totals[f]}`,...buildRecord(f)};
+  document.getElementById('modal-content').innerHTML=`<strong>שם מלא:</strong> ${fname} ${lname}<br><strong>תאריך לידה:</strong> ${dobStr}<br><strong>שאלון:</strong> ${fName(f)}<br><strong>שאלות שנענו:</strong> ${cnt} / ${totals[f]}<br><strong>תאריך מילוי:</strong> ${dateStr}`;
+  const si=document.getElementById('modal-sync');si.className='sync-row syncing';si.innerHTML='<span class="spinner"></span> שולח ל-Google Sheets...';
+  document.getElementById('result-modal').classList.add('active');
+  try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({form:f,record})});si.className='sync-row synced';si.innerHTML='✅ נשלח ל-Google Sheets בהצלחה!';}
+  catch(e){si.className='sync-row failed';si.innerHTML='⚠️ שגיאה בשליחה';}
+  ['fname','lname','dob'].forEach(id=>{document.getElementById(f+'-'+id).value='';});
+  document.querySelectorAll(`input[name^="${f}_"]`).forEach(e=>e.checked=false);
+  document.querySelectorAll('.question-item.answered').forEach(e=>e.classList.remove('answered'));
+  Object.keys(answered).filter(k=>k.startsWith(f+'_')).forEach(k=>delete answered[k]);
+  updateProgress(f);btn.disabled=false;btn.textContent='שלח שאלון ✓';
+}
+
+async function testConnection(){
+  const sb=document.getElementById('status-bar');sb.className='status-bar checking';sb.innerHTML='<span class="spinner"></span> בודק חיבור...';
+  try{const r=await fetch(SCRIPT_URL,{method:'GET'});const d=await r.json();if(d.status==='ok'){sb.className='status-bar ok';sb.innerHTML='✅ חיבור ל-Google Sheets תקין';}else{sb.className='status-bar error';sb.innerHTML='⚠️ Script מגיב אך עם שגיאה';}}
+  catch(e){sb.className='status-bar error';sb.innerHTML='❌ לא ניתן להתחבר — ודא פרסום Script עם "Anyone" access';}
+}
+
+// Hash-based navigation — opens correct tab from QR code
+function showTab(name,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  const tc=document.getElementById('tab-'+name);
+  if(tc)tc.classList.add('active');
+  if(btn)btn.classList.add('active');
+  else{const b=document.getElementById('tab-btn-'+name);if(b)b.classList.add('active');}
+  history.replaceState(null,'','#'+name);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Auto-open tab from URL hash (e.g. file.html#cf)
+(function(){
+  const hash=(location.hash||'').replace('#','').toLowerCase();
+  const valid=['af','cf','pf','pft','tf'];
+  const target=valid.includes(hash)?hash:'af';
+  showTab(target,null);
+  testConnection();
+})();
+
+function fName(f){return{af:'מבוגרים (AF)',cf:'ילדים 8-12 (CF)',pf:'הורים לילדים 0-12 (PF)',pft:'הורים לבני נוער 13-17 (PFT)',tf:'בני נוער 13-17 (TF)'}[f];}
+function closeModal(){document.getElementById('result-modal').classList.remove('active');}
+</script>
+</body>
+</html>
